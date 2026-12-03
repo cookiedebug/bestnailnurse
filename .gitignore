@@ -6,9 +6,14 @@ backend/__pycache__/
 backend/tests/__pycache__/
 backend/.venv/
 /.venv/
+.venv/
+.pytest_cache/
+.vscode/
+pycache/
 web/node_modules/
 web/.next/
 web/.env*
 !web/.env.example
 __pycache__/
+*.pyc
 *.py[cod]
