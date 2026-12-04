@@ -112,10 +112,10 @@ export default function AuthPanel() {
           {activeMode === "signup" && (
             <>
               <label>Full name<input name="full_name" autoComplete="name" required maxLength={120} /></label>
-              <label>Phone number<input name="phone" type="tel" autoComplete="tel" required minLength={7} maxLength={32} /></label>
+              <label>Phone number<input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="024 123 4567" required minLength={7} maxLength={32} /></label>
             </>
           )}
-          <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+          <label>Email address<input name="email" type="email" autoComplete="email" placeholder={activeMode === "signup" ? "you@gmail.com" : undefined} required maxLength={254} /></label>
           <label>Password<input name="password" type="password" autoComplete={activeMode === "signup" ? "new-password" : "current-password"} required minLength={activeMode === "signup" ? 12 : 1} /></label>
           {activeMode === "signup" && (
             <label className="checkbox-row">

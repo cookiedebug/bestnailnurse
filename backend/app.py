@@ -28,6 +28,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, scoped_session, sessionmaker
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from contact_checks import ContactCheckError, normalize_email, normalize_phone
+
 COOKIE_NAME = "nailnurse_session"
 SESSION_DAYS = 7
 DEFAULT_START = time(9, 0)
@@ -309,8 +311,14 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
             return jsonify(error="Enter a valid email address."), 400
         if email == "admin@nailnurse.com":
             return jsonify(error="That email is reserved for the studio administrator."), 409
-        if not re.fullmatch(r"[+()\d\s-]{7,32}", phone):
-            return jsonify(error="Enter a valid phone number."), 400
+        try:
+            email = normalize_email(
+                email,
+                check_dns=app.config.get("EMAIL_DNS_CHECK", not app.config.get("TESTING")),
+            )
+            phone = normalize_phone(phone)
+        except ContactCheckError as error:
+            return jsonify(error=str(error)), 400
         if not isinstance(password, str) or len(password) < 12:
             return jsonify(error="Your password must be at least 12 characters."), 400
         if not accepted_terms:
